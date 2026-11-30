@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-01T00:40+01:00",
+ "actualizado": "2026-12-01T00:51+01:00",
  "canales": [
   {
    "id": "pp",
@@ -66,13 +66,13 @@
  "gasto": {
   "mes": "2026-12",
   "mes_nombre": "diciembre",
-  "mes_usd": 0.0,
+  "mes_usd": 10.0,
   "tope_mes_usd": 150,
-  "acumulado_usd": 110.0,
+  "acumulado_usd": 120.0,
   "riesgo_maximo_usd": 1800,
-  "sin_filas_del_mes": true
+  "sin_filas_del_mes": false
  },
- "alerta": "Te espera: Pangea · clips de muestra",
+ "alerta": null,
  "agentes": [
   {
    "id": "guionista",
@@ -107,9 +107,9 @@
    "camisa": "#FF8A3D",
    "pelo": "#8A5A2B",
    "libre": "Sin piezas en curso",
-   "estado": "esperando",
-   "tarea": "Clips de muestra: espera tu ok",
-   "hasta": "2026-12-03"
+   "estado": "trabajando",
+   "tarea": "Generando 17 clips (USD 2,59)",
+   "hasta": "2026-12-02"
   },
   {
    "id": "analista",
@@ -137,7 +137,7 @@
    "libre": "Reporte: lunes 13:45",
    "jefe": true,
    "estado": "libre",
-   "tarea": "Gasto de diciembre: USD 0,00 de 150"
+   "tarea": "Gasto de diciembre: USD 10 de 150"
   },
   {
    "id": "productor",
@@ -152,6 +152,26 @@
   }
  ],
  "log": [
+  {
+   "ts": "2026-12-01T00:51:20+01:00",
+   "texto": "tablero: generando clips del episodio",
+   "t": "00:51"
+  },
+  {
+   "ts": "2026-12-01T00:51:11+01:00",
+   "texto": "lote 3 de clips listo (17 clips, USD 2,59); r3 revisada; lección sobre image_prompt",
+   "t": "00:51"
+  },
+  {
+   "ts": "2026-12-01T00:49:24+01:00",
+   "texto": "director-arte: lote 3 de clips del ep. 1 (22 Wan + 3 Kling, USD 3,47) y fijas r3 (8 FLUX, USD 0,32)",
+   "t": "00:49"
+  },
+  {
+   "ts": "2026-12-01T00:46:33+01:00",
+   "texto": "pnl: recarga de Replicate USD 10 (1/12)",
+   "t": "00:46"
+  },
   {
    "ts": "2026-12-01T00:40:08+01:00",
    "texto": "tablero: clips de muestra esperan aprobación",
@@ -171,26 +191,6 @@
    "ts": "2026-12-01T00:30:05+01:00",
    "texto": "tablero: generando clips de muestra",
    "t": "00:30"
-  },
-  {
-   "ts": "2026-12-01T00:30:03+01:00",
-   "texto": "aprendizajes: retro segunda tanda (huellas reales, siluetas científicas para animales)",
-   "t": "00:30"
-  },
-  {
-   "ts": "2026-12-01T00:29:49+01:00",
-   "texto": "lote pp-ep1-muestra10: referencias elegidas y huellas a stock real",
-   "t": "00:29"
-  },
-  {
-   "ts": "2026-12-01T00:27:14+01:00",
-   "texto": "aprendizajes: retro de la primera tanda de imágenes (anacronismos de FLUX y reglas de prompt)",
-   "t": "00:27"
-  },
-  {
-   "ts": "2026-12-01T00:27:02+01:00",
-   "texto": "lote pp-ep1-fijas-r2: rehacer 9 imágenes con anacronismos, huellas y Coelophysis (USD 0,36)",
-   "t": "00:27"
   }
  ],
  "columnas": [
@@ -210,17 +210,18 @@
   },
   {
    "titulo": "Tu aprobación",
-   "tarjetas": [
-    {
-     "titulo": "Pangea · clips de muestra",
-     "linea": "pp",
-     "meta": "8 de 10 aprobados · ¿Kling en planos clave?"
-    }
-   ]
+   "tarjetas": []
   },
   {
    "titulo": "Producción",
-   "tarjetas": []
+   "tarjetas": [
+    {
+     "titulo": "Pangea · clips del episodio",
+     "linea": "pp",
+     "meta": "Generando 17 clips · 3 Kling en momentos clave",
+     "pct": 75
+    }
+   ]
   },
   {
    "titulo": "Publicado",
