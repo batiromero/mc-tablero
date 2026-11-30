@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-01T00:30+01:00",
+ "actualizado": "2026-12-01T00:40+01:00",
  "canales": [
   {
    "id": "pp",
@@ -43,7 +43,7 @@
    "nota": "Cerrado el 1/12: sin producción nueva; los videos quedan publicados",
    "corte": "sin corte activo",
    "faltan": "",
-   "vistas_canal": 1170
+   "vistas_canal": 1300
   },
   {
    "id": "bs",
@@ -72,7 +72,7 @@
   "riesgo_maximo_usd": 1800,
   "sin_filas_del_mes": true
  },
- "alerta": null,
+ "alerta": "Te espera: Pangea · clips de muestra",
  "agentes": [
   {
    "id": "guionista",
@@ -107,9 +107,9 @@
    "camisa": "#FF8A3D",
    "pelo": "#8A5A2B",
    "libre": "Sin piezas en curso",
-   "estado": "trabajando",
-   "tarea": "Generando 10 clips de muestra (USD 1,34)",
-   "hasta": "2026-12-02"
+   "estado": "esperando",
+   "tarea": "Clips de muestra: espera tu ok",
+   "hasta": "2026-12-03"
   },
   {
    "id": "analista",
@@ -153,6 +153,21 @@
  ],
  "log": [
   {
+   "ts": "2026-12-01T00:40:08+01:00",
+   "texto": "tablero: clips de muestra esperan aprobación",
+   "t": "00:40"
+  },
+  {
+   "ts": "2026-12-01T00:39:59+01:00",
+   "texto": "biblioteca visual: imágenes y clips aprobados/rechazados como referencia (image_prompt) para la fábrica",
+   "t": "00:39"
+  },
+  {
+   "ts": "2026-12-01T00:30:35+01:00",
+   "texto": "investigador: dónde rinde la fábrica 2027-2030 (microdramas, video corto, avatares, derivados)",
+   "t": "00:30"
+  },
+  {
    "ts": "2026-12-01T00:30:05+01:00",
    "texto": "tablero: generando clips de muestra",
    "t": "00:30"
@@ -176,21 +191,6 @@
    "ts": "2026-12-01T00:27:02+01:00",
    "texto": "lote pp-ep1-fijas-r2: rehacer 9 imágenes con anacronismos, huellas y Coelophysis (USD 0,36)",
    "t": "00:27"
-  },
-  {
-   "ts": "2026-12-01T00:20:33+01:00",
-   "texto": "tablero: generando imágenes del ep. 1",
-   "t": "00:20"
-  },
-  {
-   "ts": "2026-12-01T00:18:41+01:00",
-   "texto": "arte ep.1 Pangeia v2: aplica la revisión del productor (apertura, tramos estáticos, Newark, respiros, evidenci",
-   "t": "00:18"
-  },
-  {
-   "ts": "2026-12-01T00:17:52+01:00",
-   "texto": "aprobaciones del ep. 1; altura de cadera del Coelophysis verificada; regla de proporciones",
-   "t": "00:17"
   }
  ],
  "columnas": [
@@ -210,18 +210,17 @@
   },
   {
    "titulo": "Tu aprobación",
-   "tarjetas": []
-  },
-  {
-   "titulo": "Producción",
    "tarjetas": [
     {
      "titulo": "Pangea · clips de muestra",
      "linea": "pp",
-     "meta": "Imágenes listas (USD 1,24) · generando 10 clips",
-     "pct": 65
+     "meta": "8 de 10 aprobados · ¿Kling en planos clave?"
     }
    ]
+  },
+  {
+   "titulo": "Producción",
+   "tarjetas": []
   },
   {
    "titulo": "Publicado",
