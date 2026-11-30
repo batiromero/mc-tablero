@@ -35,13 +35,13 @@
    "barras": [
     {
      "label": "Shorts St. Helens (suma)",
-     "valor": "1.314 / 2.000",
+     "valor": "1.318 / 2.000",
      "pct": 66,
      "tipo": "warn"
     },
     {
      "label": "Cascadia (largo)",
-     "valor": "48 / 1.000",
+     "valor": "53 / 1.000",
      "pct": 5,
      "tipo": "bad"
     },
@@ -149,9 +149,9 @@
    "camisa": "#F2B544",
    "pelo": "#1E1E1E",
    "libre": "Reporte: lunes 13:45",
-   "estado": "libre",
+   "estado": "trabajando",
    "jefe": true,
-   "tarea": "Informe y forecast listos",
+   "tarea": "Gasto de noviembre: USD 110 de 150",
    "hasta": "2026-12-01"
   },
   {
@@ -167,39 +167,44 @@
  ],
  "log": [
   {
-   "t": "23:50",
-   "texto": "Controller: informe de gasto y forecast 2030 listo"
+   "ts": "2026-11-30T23:50:40+01:00",
+   "texto": "tablero: agente libre sin tarea muestra su texto por defecto",
+   "t": "23:50"
   },
   {
-   "t": "23:50",
-   "texto": "Guionista: Pangea v2.4 (36 min) · pasa al verificador"
+   "ts": "2026-11-30T23:48:49+01:00",
+   "texto": "productor: nuevo agente jefe de calidad editorial (showrunner); tablero con jefes separados",
+   "t": "23:48"
   },
   {
-   "t": "23:50",
-   "texto": "Nuevo jefe: Productor (calidad editorial)"
+   "ts": "2026-11-30T23:48:20+01:00",
+   "texto": "Informe financiero al 30/11/2026: gasto real por línea y forecast dic-2026 a 2030 en 3 escenarios",
+   "t": "23:48"
   },
   {
-   "t": "23:44",
-   "texto": "Controller: informe de gasto y forecast 2030 (3 escenarios)"
+   "ts": "2026-11-30T23:47:48+01:00",
+   "texto": "tablero: cada hora y publica data.json en la página del iPhone (secret TABLERO_PUSH)",
+   "t": "23:47"
   },
   {
-   "t": "23:41",
-   "texto": "Productor de documentales revisó Pangea: reordenar cap. 4 y protagonista Newark"
+   "ts": "2026-11-30T23:47:34+01:00",
+   "texto": "guion 001 Pangeia v2.4: informe del showrunner aplicado (10 correcciones + 18 cortes, sin datos nuevos)",
+   "t": "23:47"
   },
   {
-   "ts": "2026-11-30T22:43:53+01:00",
-   "texto": "tablero: guion de Pangea pasa a tu aprobación",
-   "t": "22:43"
+   "ts": "2026-11-30T23:44:36+01:00",
+   "texto": "estado: plan del tablero en tiempo real y aprobaciones desde el celular",
+   "t": "23:44"
   },
   {
-   "ts": "2026-11-30T22:42:45+01:00",
-   "texto": "verificación v2.2 del 001 Pangeia: reloj a ~22h42, Lystrosaurus no exclusivo, fondo de los grandes océanos, Gr",
-   "t": "22:42"
+   "ts": "2026-11-30T23:42:07+01:00",
+   "texto": "tablero: estado de agentes (guionista en v2.4)",
+   "t": "23:42"
   },
   {
-   "ts": "2026-11-30T22:37:26+01:00",
-   "texto": "localización 001 Pangeia: pt-BR para la voz, adaptación al español y packaging por idioma",
-   "t": "22:37"
+   "ts": "2026-11-30T23:35:50+01:00",
+   "texto": "revisión de showrunner del guion 001 Pangeia v2.3 (informe, sin cambios al guion)",
+   "t": "23:35"
   }
  ],
  "columnas": [
@@ -259,12 +264,12 @@
     {
      "titulo": "Before it erupted, Mount St. Helens grew about 5",
      "linea": "hd",
-     "meta": "1.221 vistas"
+     "meta": "1.225 vistas"
     },
     {
      "titulo": "Why Cascadia's Magnitude-9 Fault Barely Makes a ",
      "linea": "hd",
-     "meta": "48 vistas"
+     "meta": "53 vistas"
     }
    ]
   }
