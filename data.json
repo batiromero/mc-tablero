@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-11-30T23:57+01:00",
+ "actualizado": "2026-12-01T00:05+01:00",
  "canales": [
   {
    "id": "pp",
@@ -23,7 +23,7 @@
    ],
    "nota": "Guion v2.4 verificado · espera tu lectura",
    "corte": "piloto 21/1",
-   "faltan": "faltan 52 días",
+   "faltan": "faltan 51 días",
    "regla": "≥ 2.000 vistas y ≥ 25 % de retención a 30 días, por video",
    "vistas_canal": 0
   },
@@ -31,20 +31,8 @@
    "id": "hd",
    "nombre": "The Hazard Desk",
    "sub": "Desastres naturales · en",
-   "estado": "en_camino",
+   "estado": "pausa",
    "barras": [
-    {
-     "label": "Shorts St. Helens (suma)",
-     "valor": "1.322 / 2.000",
-     "pct": 66,
-     "tipo": "warn"
-    },
-    {
-     "label": "Cascadia (largo)",
-     "valor": "52 / 1.000",
-     "pct": 5,
-     "tipo": "bad"
-    },
     {
      "label": "Suscriptores (YPP)",
      "valor": "3 / 1.000",
@@ -52,10 +40,9 @@
      "tipo": "ok"
     }
    ],
-   "nota": "En espera hasta el test del 3/12 · corte del sprint el 11/12",
-   "corte": "test Shorts St. Helens 3/12",
-   "faltan": "faltan 3 días",
-   "regla": "≥ 2.000 vistas sumando los 3 Shorts a 5 días",
+   "nota": "Cerrado el 1/12: sin producción nueva; los videos quedan publicados",
+   "corte": "sin corte activo",
+   "faltan": "",
    "vistas_canal": 1300
   },
   {
@@ -77,13 +64,13 @@
   }
  ],
  "gasto": {
-  "mes": "2026-11",
-  "mes_nombre": "noviembre",
-  "mes_usd": 110.0,
+  "mes": "2026-12",
+  "mes_nombre": "diciembre",
+  "mes_usd": 0.0,
   "tope_mes_usd": 150,
   "acumulado_usd": 110.0,
   "riesgo_maximo_usd": 1800,
-  "sin_filas_del_mes": false
+  "sin_filas_del_mes": true
  },
  "alerta": "Te espera: Pangea · guion v2.4 (36 min)",
  "agentes": [
@@ -150,7 +137,7 @@
    "libre": "Reporte: lunes 13:45",
    "jefe": true,
    "estado": "libre",
-   "tarea": "Gasto de noviembre: USD 110 de 150"
+   "tarea": "Gasto de diciembre: USD 0,00 de 150"
   },
   {
    "id": "productor",
@@ -165,44 +152,44 @@
  ],
  "log": [
   {
+   "ts": "2026-12-01T00:05:32+01:00",
+   "texto": "decisiones: se cierra The Hazard Desk; foco total en Planeta Profundo",
+   "t": "00:05"
+  },
+  {
+   "ts": "2026-12-01T00:05:25+01:00",
+   "texto": "etapa 5 ep.1 Pangeia: guion visual plano por plano + lotes fijas y muestra10 (sin generar)",
+   "t": "00:05"
+  },
+  {
+   "ts": "2026-12-01T00:03:46+01:00",
+   "texto": "decisiones: meta = escenario optimista, orden de trabajo de guiones y registro de uso de Claude",
+   "t": "00:03"
+  },
+  {
+   "ts": "2026-11-30T23:58:46+01:00",
+   "texto": "director-arte v2: nivel Netflix (imagen primero, análogos reales, IA filmada como documental, continuidad) y c",
+   "t": "30/11"
+  },
+  {
    "ts": "2026-11-30T23:56:51+01:00",
    "texto": "decisiones: foco en Planeta Profundo, Hazard en espera hasta el 3/12; tablero al día",
-   "t": "23:56"
+   "t": "30/11"
   },
   {
    "ts": "2026-11-30T23:53:56+01:00",
    "texto": "tablero: guion v2.4 verificado, espera lectura de Matías",
-   "t": "23:53"
+   "t": "30/11"
   },
   {
    "ts": "2026-11-30T23:53:24+01:00",
    "texto": "verificación v2.4: saca una frase condicional del informe",
-   "t": "23:53"
+   "t": "30/11"
   },
   {
    "ts": "2026-11-30T23:52:57+01:00",
    "texto": "verificación v2.4 del 001 Pangeia: 48 frases revisadas, 3 correcciones mínimas en pt y es",
-   "t": "23:52"
-  },
-  {
-   "ts": "2026-11-30T23:52:21+01:00",
-   "texto": "tablero: controller libre (informe entregado)",
-   "t": "23:52"
-  },
-  {
-   "ts": "2026-11-30T23:50:40+01:00",
-   "texto": "tablero: agente libre sin tarea muestra su texto por defecto",
-   "t": "23:50"
-  },
-  {
-   "ts": "2026-11-30T23:48:49+01:00",
-   "texto": "productor: nuevo agente jefe de calidad editorial (showrunner); tablero con jefes separados",
-   "t": "23:48"
-  },
-  {
-   "ts": "2026-11-30T23:48:20+01:00",
-   "texto": "Informe financiero al 30/11/2026: gasto real por línea y forecast dic-2026 a 2030 en 3 escenarios",
-   "t": "23:48"
+   "t": "30/11"
   }
  ],
  "columnas": [
@@ -248,33 +235,12 @@
   },
   {
    "titulo": "Publicado",
-   "tarjetas": [
-    {
-     "titulo": "The USGS observer was 6 miles from Mount St. Hel",
-     "linea": "hd",
-     "meta": "36 vistas"
-    },
-    {
-     "titulo": "Scientists warned Mount St. Helens would erupt. ",
-     "linea": "hd",
-     "meta": "61 vistas"
-    },
-    {
-     "titulo": "Before it erupted, Mount St. Helens grew about 5",
-     "linea": "hd",
-     "meta": "1.225 vistas"
-    },
-    {
-     "titulo": "Why Cascadia's Magnitude-9 Fault Barely Makes a ",
-     "linea": "hd",
-     "meta": "52 vistas"
-    }
-   ]
+   "tarjetas": []
   }
  ],
  "pie": {
   "proxima": "vie 11/12 · Pangea (pt + pista es)",
-  "ritmo": "1 episodio cada ~10 días en el piloto"
+  "ritmo": "1 episodio cada ~10 días en el piloto · todo el foco en Planeta Profundo"
  },
  "avisos": []
 }
