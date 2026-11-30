@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-11-30T23:54+01:00",
+ "actualizado": "2026-11-30T23:57+01:00",
  "canales": [
   {
    "id": "pp",
@@ -35,13 +35,13 @@
    "barras": [
     {
      "label": "Shorts St. Helens (suma)",
-     "valor": "1.325 / 2.000",
+     "valor": "1.322 / 2.000",
      "pct": 66,
      "tipo": "warn"
     },
     {
      "label": "Cascadia (largo)",
-     "valor": "53 / 1.000",
+     "valor": "52 / 1.000",
      "pct": 5,
      "tipo": "bad"
     },
@@ -52,7 +52,7 @@
      "tipo": "ok"
     }
    ],
-   "nota": "Revisión a 7 días el 4/12 · corte del sprint el 11/12",
+   "nota": "En espera hasta el test del 3/12 · corte del sprint el 11/12",
    "corte": "test Shorts St. Helens 3/12",
    "faltan": "faltan 3 días",
    "regla": "≥ 2.000 vistas sumando los 3 Shorts a 5 días",
@@ -120,9 +120,9 @@
    "camisa": "#FF8A3D",
    "pelo": "#8A5A2B",
    "libre": "Sin piezas en curso",
-   "estado": "esperando",
-   "tarea": "Formato v1 espera tu ok",
-   "hasta": "2026-12-03"
+   "estado": "trabajando",
+   "tarea": "Guion visual de Pangea (sin gastar)",
+   "hasta": "2026-12-02"
   },
   {
    "id": "analista",
@@ -165,6 +165,11 @@
  ],
  "log": [
   {
+   "ts": "2026-11-30T23:56:51+01:00",
+   "texto": "decisiones: foco en Planeta Profundo, Hazard en espera hasta el 3/12; tablero al día",
+   "t": "23:56"
+  },
+  {
    "ts": "2026-11-30T23:53:56+01:00",
    "texto": "tablero: guion v2.4 verificado, espera lectura de Matías",
    "t": "23:53"
@@ -198,11 +203,6 @@
    "ts": "2026-11-30T23:48:20+01:00",
    "texto": "Informe financiero al 30/11/2026: gasto real por línea y forecast dic-2026 a 2030 en 3 escenarios",
    "t": "23:48"
-  },
-  {
-   "ts": "2026-11-30T23:47:48+01:00",
-   "texto": "tablero: cada hora y publica data.json en la página del iPhone (secret TABLERO_PUSH)",
-   "t": "23:47"
   }
  ],
  "columnas": [
@@ -213,11 +213,6 @@
      "titulo": "La Gran Mortandad · ep. 2",
      "linea": "pp",
      "meta": "Arranca cuando Pangea pase a producción"
-    },
-    {
-     "titulo": "Mount St. Helens · ep. 2",
-     "linea": "hd",
-     "meta": "Espera el corte de los Shorts (3/12)"
     }
    ]
   },
@@ -242,7 +237,14 @@
   },
   {
    "titulo": "Producción",
-   "tarjetas": []
+   "tarjetas": [
+    {
+     "titulo": "Pangea · guion visual",
+     "linea": "pp",
+     "meta": "Plano por plano + lotes de imágenes (sin gastar)",
+     "pct": 10
+    }
+   ]
   },
   {
    "titulo": "Publicado",
@@ -250,12 +252,12 @@
     {
      "titulo": "The USGS observer was 6 miles from Mount St. Hel",
      "linea": "hd",
-     "meta": "37 vistas"
+     "meta": "36 vistas"
     },
     {
      "titulo": "Scientists warned Mount St. Helens would erupt. ",
      "linea": "hd",
-     "meta": "63 vistas"
+     "meta": "61 vistas"
     },
     {
      "titulo": "Before it erupted, Mount St. Helens grew about 5",
@@ -265,7 +267,7 @@
     {
      "titulo": "Why Cascadia's Magnitude-9 Fault Barely Makes a ",
      "linea": "hd",
-     "meta": "53 vistas"
+     "meta": "52 vistas"
     }
    ]
   }
