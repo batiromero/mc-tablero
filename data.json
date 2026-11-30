@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-11-30T22:44+01:00",
+ "actualizado": "2026-11-30T23:41+01:00",
  "canales": [
   {
    "id": "pp",
@@ -21,7 +21,7 @@
      "tipo": "ok"
     }
    ],
-   "nota": "Guion final verificado · espera tu lectura y 4 decisiones",
+   "nota": "Guion v2.4 en reescritura · lectura mañana",
    "corte": "piloto 21/1",
    "faltan": "faltan 52 días",
    "regla": "≥ 2.000 vistas y ≥ 25 % de retención a 30 días, por video",
@@ -85,7 +85,7 @@
   "riesgo_maximo_usd": 1800,
   "sin_filas_del_mes": false
  },
- "alerta": "Te espera: Pangea · guion final pt + es",
+ "alerta": "Te espera: Formato visual v1",
  "agentes": [
   {
    "id": "guionista",
@@ -93,8 +93,8 @@
    "camisa": "#5AA9FF",
    "pelo": "#3B2A1E",
    "libre": "Próximo: ep. 2 La Gran Mortandad",
-   "estado": "libre",
-   "tarea": "Próximo: ep. 2 La Gran Mortandad"
+   "estado": "trabajando",
+   "tarea": "Pangea v2.4: arreglos del productor"
   },
   {
    "id": "verificador",
@@ -102,8 +102,8 @@
    "camisa": "#B48CFF",
    "pelo": "#111111",
    "libre": "Sin nada que verificar",
-   "estado": "libre",
-   "tarea": "Sin nada que verificar"
+   "estado": "esperando",
+   "tarea": "Espera la v2.4 de Pangea"
   },
   {
    "id": "localizador",
@@ -144,6 +144,10 @@
   }
  ],
  "log": [
+  {
+   "t": "23:41",
+   "texto": "Productor de documentales revisó Pangea: reordenar cap. 4 y protagonista Newark"
+  },
   {
    "ts": "2026-11-30T22:43:53+01:00",
    "texto": "tablero: guion de Pangea pasa a tu aprobación",
@@ -190,6 +194,12 @@
    "titulo": "Guion",
    "tarjetas": [
     {
+     "titulo": "Pangea · ep. 1 v2.4",
+     "linea": "pp",
+     "meta": "Reescritura con la crítica del productor",
+     "pct": 60
+    },
+    {
      "titulo": "La Gran Mortandad · ep. 2",
      "linea": "pp",
      "meta": "Arranca cuando Pangea pase a producción"
@@ -208,11 +218,6 @@
   {
    "titulo": "Tu aprobación",
    "tarjetas": [
-    {
-     "titulo": "Pangea · guion final pt + es",
-     "linea": "pp",
-     "meta": "Leer + títulos, miniatura, pista, prueba de voz"
-    },
     {
      "titulo": "Formato visual v1",
      "linea": "pp",

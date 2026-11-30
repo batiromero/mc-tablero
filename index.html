@@ -270,7 +270,7 @@ async function cargar() {
   } catch (e) { if (!data) $('#waitwhy').textContent = 'No se pudieron leer los datos. Reintento en un minuto.'; }
 }
 cargar();
-const POLL = setInterval(cargar, 5 * 60000);
+const POLL = setInterval(cargar, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) cargar(); });
 }
 </script>
