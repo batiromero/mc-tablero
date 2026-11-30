@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-11-30T23:50+01:00",
+ "actualizado": "2026-11-30T23:52+01:00",
  "canales": [
   {
    "id": "pp",
@@ -35,13 +35,13 @@
    "barras": [
     {
      "label": "Shorts St. Helens (suma)",
-     "valor": "1.318 / 2.000",
+     "valor": "1.316 / 2.000",
      "pct": 66,
      "tipo": "warn"
     },
     {
      "label": "Cascadia (largo)",
-     "valor": "53 / 1.000",
+     "valor": "50 / 1.000",
      "pct": 5,
      "tipo": "bad"
     },
@@ -149,10 +149,9 @@
    "camisa": "#F2B544",
    "pelo": "#1E1E1E",
    "libre": "Reporte: lunes 13:45",
-   "estado": "trabajando",
    "jefe": true,
-   "tarea": "Gasto de noviembre: USD 110 de 150",
-   "hasta": "2026-12-01"
+   "estado": "libre",
+   "tarea": "Gasto de noviembre: USD 110 de 150"
   },
   {
    "id": "productor",
@@ -166,6 +165,11 @@
   }
  ],
  "log": [
+  {
+   "ts": "2026-11-30T23:52:21+01:00",
+   "texto": "tablero: controller libre (informe entregado)",
+   "t": "23:52"
+  },
   {
    "ts": "2026-11-30T23:50:40+01:00",
    "texto": "tablero: agente libre sin tarea muestra su texto por defecto",
@@ -200,11 +204,6 @@
    "ts": "2026-11-30T23:42:07+01:00",
    "texto": "tablero: estado de agentes (guionista en v2.4)",
    "t": "23:42"
-  },
-  {
-   "ts": "2026-11-30T23:35:50+01:00",
-   "texto": "revisión de showrunner del guion 001 Pangeia v2.3 (informe, sin cambios al guion)",
-   "t": "23:35"
   }
  ],
  "columnas": [
@@ -259,7 +258,7 @@
     {
      "titulo": "Scientists warned Mount St. Helens would erupt. ",
      "linea": "hd",
-     "meta": "63 vistas"
+     "meta": "61 vistas"
     },
     {
      "titulo": "Before it erupted, Mount St. Helens grew about 5",
@@ -269,7 +268,7 @@
     {
      "titulo": "Why Cascadia's Magnitude-9 Fault Barely Makes a ",
      "linea": "hd",
-     "meta": "53 vistas"
+     "meta": "50 vistas"
     }
    ]
   }
