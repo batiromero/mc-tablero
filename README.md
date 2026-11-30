@@ -1,1 +1,2 @@
-# mc-tablero
+# Tablero
+Página privada de uso personal.

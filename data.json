@@ -1,0 +1,258 @@
+{
+ "version": 1,
+ "actualizado": "2026-11-30T22:44+01:00",
+ "canales": [
+  {
+   "id": "pp",
+   "nombre": "Planeta Profundo",
+   "sub": "Historia de la Tierra · pt + es",
+   "estado": "preparacion",
+   "barras": [
+    {
+     "label": "Ep. 1 Pangea",
+     "valor": "sale vie 11/12",
+     "pct": 0,
+     "tipo": "info"
+    },
+    {
+     "label": "Suscriptores (YPP)",
+     "valor": "0 / 1.000",
+     "pct": 0,
+     "tipo": "ok"
+    }
+   ],
+   "nota": "Guion final verificado · espera tu lectura y 4 decisiones",
+   "corte": "piloto 21/1",
+   "faltan": "faltan 52 días",
+   "regla": "≥ 2.000 vistas y ≥ 25 % de retención a 30 días, por video",
+   "vistas_canal": 0
+  },
+  {
+   "id": "hd",
+   "nombre": "The Hazard Desk",
+   "sub": "Desastres naturales · en",
+   "estado": "en_camino",
+   "barras": [
+    {
+     "label": "Shorts St. Helens (suma)",
+     "valor": "1.314 / 2.000",
+     "pct": 66,
+     "tipo": "warn"
+    },
+    {
+     "label": "Cascadia (largo)",
+     "valor": "48 / 1.000",
+     "pct": 5,
+     "tipo": "bad"
+    },
+    {
+     "label": "Suscriptores (YPP)",
+     "valor": "3 / 1.000",
+     "pct": 0,
+     "tipo": "ok"
+    }
+   ],
+   "nota": "Revisión a 7 días el 4/12 · corte del sprint el 11/12",
+   "corte": "test Shorts St. Helens 3/12",
+   "faltan": "faltan 3 días",
+   "regla": "≥ 2.000 vistas sumando los 3 Shorts a 5 días",
+   "vistas_canal": 1300
+  },
+  {
+   "id": "bs",
+   "nombre": "bio-shorts",
+   "sub": "Biología dibujada · Shorts en",
+   "estado": "pausa",
+   "barras": [
+    {
+     "label": "Shorts publicados",
+     "valor": "0 / 30",
+     "pct": 0,
+     "tipo": "gris"
+    }
+   ],
+   "nota": "Modo mínimo: sin publicaciones hasta liberar a LN2 y LN3",
+   "corte": "sin corte activo",
+   "faltan": ""
+  }
+ ],
+ "gasto": {
+  "mes": "2026-11",
+  "mes_nombre": "noviembre",
+  "mes_usd": 110.0,
+  "tope_mes_usd": 150,
+  "acumulado_usd": 110.0,
+  "riesgo_maximo_usd": 1800,
+  "sin_filas_del_mes": false
+ },
+ "alerta": "Te espera: Pangea · guion final pt + es",
+ "agentes": [
+  {
+   "id": "guionista",
+   "nombre": "Guionista",
+   "camisa": "#5AA9FF",
+   "pelo": "#3B2A1E",
+   "libre": "Próximo: ep. 2 La Gran Mortandad",
+   "estado": "libre",
+   "tarea": "Próximo: ep. 2 La Gran Mortandad"
+  },
+  {
+   "id": "verificador",
+   "nombre": "Verificador",
+   "camisa": "#B48CFF",
+   "pelo": "#111111",
+   "libre": "Sin nada que verificar",
+   "estado": "libre",
+   "tarea": "Sin nada que verificar"
+  },
+  {
+   "id": "localizador",
+   "nombre": "Localizador",
+   "camisa": "#4CC38A",
+   "pelo": "#2B2B2B",
+   "libre": "Sin textos en curso",
+   "estado": "libre",
+   "tarea": "Sin textos en curso"
+  },
+  {
+   "id": "arte",
+   "nombre": "Dir. de arte",
+   "camisa": "#FF8A3D",
+   "pelo": "#8A5A2B",
+   "libre": "Sin piezas en curso",
+   "estado": "esperando",
+   "tarea": "Formato v1 espera tu ok",
+   "hasta": "2026-12-03"
+  },
+  {
+   "id": "analista",
+   "nombre": "Analista",
+   "camisa": "#9AA4B2",
+   "pelo": "#5A3E2B",
+   "libre": "Hazard a 7 días: vie 4/12",
+   "estado": "libre",
+   "tarea": "Hazard a 7 días: vie 4/12"
+  },
+  {
+   "id": "controller",
+   "nombre": "Controller",
+   "camisa": "#F2B544",
+   "pelo": "#1E1E1E",
+   "libre": "Reporte: lunes 13:45",
+   "estado": "trabajando",
+   "tarea": "Gasto de noviembre: USD 110 de 150"
+  }
+ ],
+ "log": [
+  {
+   "ts": "2026-11-30T22:43:53+01:00",
+   "texto": "tablero: guion de Pangea pasa a tu aprobación",
+   "t": "22:43"
+  },
+  {
+   "ts": "2026-11-30T22:42:45+01:00",
+   "texto": "verificación v2.2 del 001 Pangeia: reloj a ~22h42, Lystrosaurus no exclusivo, fondo de los grandes océanos, Gr",
+   "t": "22:42"
+  },
+  {
+   "ts": "2026-11-30T22:37:26+01:00",
+   "texto": "localización 001 Pangeia: pt-BR para la voz, adaptación al español y packaging por idioma",
+   "t": "22:37"
+  },
+  {
+   "ts": "2026-11-30T22:32:39+01:00",
+   "texto": "estado: guion v2.1 aprobado, localización en curso y tablero del iPhone",
+   "t": "22:32"
+  },
+  {
+   "ts": "2026-11-30T22:32:37+01:00",
+   "texto": "tablero: mensajes de commit más largos (el tablero los corta en 2 líneas)",
+   "t": "22:32"
+  },
+  {
+   "ts": "2026-11-30T22:27:50+01:00",
+   "texto": "tablero: datos reales para el tablero del iPhone (YouTube, gasto, cortes, agentes)",
+   "t": "22:27"
+  },
+  {
+   "ts": "2026-11-30T22:27:24+01:00",
+   "texto": "tablero: configuración y estado de agentes y piezas (lo lee el tablero del iPhone)",
+   "t": "22:27"
+  },
+  {
+   "ts": "2026-11-30T22:26:43+01:00",
+   "texto": "pnl: noviembre con ElevenLabs Creator anual y el crédito de Replicate",
+   "t": "22:26"
+  }
+ ],
+ "columnas": [
+  {
+   "titulo": "Guion",
+   "tarjetas": [
+    {
+     "titulo": "La Gran Mortandad · ep. 2",
+     "linea": "pp",
+     "meta": "Arranca cuando Pangea pase a producción"
+    },
+    {
+     "titulo": "Mount St. Helens · ep. 2",
+     "linea": "hd",
+     "meta": "Espera el corte de los Shorts (3/12)"
+    }
+   ]
+  },
+  {
+   "titulo": "Verificación e idioma",
+   "tarjetas": []
+  },
+  {
+   "titulo": "Tu aprobación",
+   "tarjetas": [
+    {
+     "titulo": "Pangea · guion final pt + es",
+     "linea": "pp",
+     "meta": "Leer + títulos, miniatura, pista, prueba de voz"
+    },
+    {
+     "titulo": "Formato visual v1",
+     "linea": "pp",
+     "meta": "8 piezas + mapa real PALEOMAP"
+    }
+   ]
+  },
+  {
+   "titulo": "Producción",
+   "tarjetas": []
+  },
+  {
+   "titulo": "Publicado",
+   "tarjetas": [
+    {
+     "titulo": "The USGS observer was 6 miles from Mount St. Hel",
+     "linea": "hd",
+     "meta": "30 vistas"
+    },
+    {
+     "titulo": "Scientists warned Mount St. Helens would erupt. ",
+     "linea": "hd",
+     "meta": "63 vistas"
+    },
+    {
+     "titulo": "Before it erupted, Mount St. Helens grew about 5",
+     "linea": "hd",
+     "meta": "1.221 vistas"
+    },
+    {
+     "titulo": "Why Cascadia's Magnitude-9 Fault Barely Makes a ",
+     "linea": "hd",
+     "meta": "48 vistas"
+    }
+   ]
+  }
+ ],
+ "pie": {
+  "proxima": "vie 11/12 · Pangea (pt + pista es)",
+  "ritmo": "1 episodio cada ~10 días en el piloto"
+ },
+ "avisos": []
+}
