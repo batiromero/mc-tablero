@@ -61,8 +61,12 @@ nav button:focus-visible{outline:2px solid var(--amber)}
 .goal{width:150px;height:44px;background:#E9EDF2;border:3px solid #8C96A8;padding:4px 7px;display:flex;flex-direction:column;gap:4px}
 .goal span{font:8px Silkscreen,monospace;color:#1A202B}.goal div{height:5px;background:#C9D1DC}.goal div i{display:block;height:5px}
 .clock{width:36px;height:36px;border-radius:18px;background:#E9EDF2;border:3px solid #8C96A8;display:grid;place-items:center;font:7px Silkscreen,monospace;color:#1A202B}
-.floor{flex:1;position:relative;background:#6E4B32;background-image:repeating-linear-gradient(0deg,transparent 0 15px,#5E3F2A 15px 16px),repeating-linear-gradient(90deg,transparent 0 79px,#634430 79px 80px);padding:8px 10px 6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px 8px}
-.rug{position:absolute;left:22%;right:22%;top:30%;bottom:18%;background:#3B2F52;border:4px solid #4C3E68;border-radius:6px}
+.floor{flex:1;position:relative;background:#6E4B32;background-image:repeating-linear-gradient(0deg,transparent 0 15px,#5E3F2A 15px 16px),repeating-linear-gradient(90deg,transparent 0 79px,#634430 79px 80px);padding:8px 8px 6px;display:flex;gap:8px}
+.crew{flex:1;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px 6px}
+.boss{width:150px;flex:none;position:relative;display:grid;grid-template-rows:auto repeat(2,minmax(0,1fr));gap:2px;background:rgba(160,200,230,.10);border:3px solid rgba(190,220,240,.45);border-radius:4px;padding:2px 4px 4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.boss h3{margin:0;text-align:center;font:9px Silkscreen,monospace;color:#F4E7B8;font-weight:400}
+.boss .bub{max-width:140px}
+.rug{position:absolute;left:18%;right:18%;top:30%;bottom:12%;background:#3B2F52;border:4px solid #4C3E68;border-radius:6px}
 .desk{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px}
 .bub{display:flex;align-items:center;gap:5px;max-width:178px;color:#0B0E13;font-size:10px;font-weight:600;line-height:1.2;padding:3px 7px;border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,.35)}
 .bub .ic{flex:none;font:10px Silkscreen,monospace}
@@ -180,7 +184,7 @@ function person(a) {
       <div style="display:flex;flex-direction:column;align-items:center;margin-left:4px"><div class="mon"><div class="scr" style="background:${s.scr};box-shadow:0 0 12px ${s.glow}"></div></div>
       <div style="width:6px;height:5px;background:#3A4456"></div><div style="width:18px;height:3px;background:#3A4456"></div></div>
       <div style="width:7px;height:8px;background:#E9EDF2;border-right:2px solid #B8C0CC;margin-left:5px"></div></div>
-    <div style="width:122px;height:7px;background:#9A7A55;border-bottom:5px solid #6B5238"></div>
+    <div style="width:${a.jefe ? 100 : 118}px;height:7px;background:${a.jefe ? '#5A3E2B' : '#9A7A55'};border-bottom:5px solid #3E2A1C"></div>
     <div class="tag"><span class="dot" style="background:${s.dot};width:7px;height:7px"></span>${esc(a.nombre)}</div></div>`;
 }
 function renderOficina(d) {
@@ -196,7 +200,7 @@ function renderOficina(d) {
       <div class="goal"><span>META YPP · HAZARD</span><div><i style="width:${Math.max(2, ypp)}%;background:#2F7DE1"></i></div><div><i style="width:2%;background:#D9622B"></i></div></div>
       <div class="clock" id="clk">${now.toLocaleTimeString('es-AR', {hour:'2-digit', minute:'2-digit', hour12:false})}</div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:1px"><div style="width:22px;height:26px;background:#C9D1DC;border:2px solid #8C96A8"></div><div style="width:28px;height:14px;background:#5A6478"></div></div></div>
-    <div class="floor"><div class="rug"></div>${d.agentes.slice(0, 6).map(person).join('')}</div></div>
+    <div class="floor"><div class="crew"><div class="rug"></div>${d.agentes.filter((a) => !a.jefe).slice(0, 6).map(person).join('')}</div><div class="boss"><h3>JEFES</h3>${d.agentes.filter((a) => a.jefe).slice(0, 2).map(person).join('')}</div></div></div>
     <div class="logp"><h2>ÚLTIMOS MOVIMIENTOS</h2>${(d.log || []).slice(0, 8).map((l) =>
       `<div class="li"><span class="tm">${esc(l.t)}</span><span>${esc(l.texto)}</span></div>`).join('') || '<div class="empty">Sin movimientos en 3 días</div>'}</div></div>`;
   return `${cnt.trabajando} trabajando · ${cnt.esperando} esperando · ${cnt.trabado} trabado · ${cnt.libre} libre`;

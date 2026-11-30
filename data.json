@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-11-30T23:44+01:00",
+ "actualizado": "2026-11-30T23:50+01:00",
  "canales": [
   {
    "id": "pp",
@@ -93,8 +93,8 @@
    "camisa": "#5AA9FF",
    "pelo": "#3B2A1E",
    "libre": "Próximo: ep. 2 La Gran Mortandad",
-   "estado": "trabajando",
-   "tarea": "Pangea v2.4: arreglos del productor"
+   "estado": "libre",
+   "tarea": "Próximo: ep. 2 La Gran Mortandad"
   },
   {
    "id": "verificador",
@@ -102,8 +102,9 @@
    "camisa": "#B48CFF",
    "pelo": "#111111",
    "libre": "Sin nada que verificar",
-   "estado": "esperando",
-   "tarea": "Espera la v2.4 de Pangea"
+   "estado": "trabajando",
+   "tarea": "Pangea v2.4: 48 frases nuevas",
+   "hasta": "2026-12-02"
   },
   {
    "id": "localizador",
@@ -134,16 +135,49 @@
    "tarea": "Hazard a 7 días: vie 4/12"
   },
   {
+   "id": "investigador",
+   "nombre": "Investigador",
+   "camisa": "#E86FA8",
+   "pelo": "#4A2E1E",
+   "libre": "Banco de temas al día",
+   "estado": "libre",
+   "tarea": "Banco de temas al día"
+  },
+  {
    "id": "controller",
    "nombre": "Controller",
    "camisa": "#F2B544",
    "pelo": "#1E1E1E",
    "libre": "Reporte: lunes 13:45",
-   "estado": "trabajando",
-   "tarea": "Informe de gasto + forecast a 2030"
+   "estado": "libre",
+   "jefe": true,
+   "tarea": "Informe y forecast listos",
+   "hasta": "2026-12-01"
+  },
+  {
+   "id": "productor",
+   "nombre": "Productor",
+   "camisa": "#E8ECF1",
+   "pelo": "#9AA4B2",
+   "libre": "Espera la próxima versión",
+   "jefe": true,
+   "estado": "libre",
+   "tarea": "Espera la próxima versión"
   }
  ],
  "log": [
+  {
+   "t": "23:50",
+   "texto": "Controller: informe de gasto y forecast 2030 listo"
+  },
+  {
+   "t": "23:50",
+   "texto": "Guionista: Pangea v2.4 (36 min) · pasa al verificador"
+  },
+  {
+   "t": "23:50",
+   "texto": "Nuevo jefe: Productor (calidad editorial)"
+  },
   {
    "t": "23:44",
    "texto": "Controller: informe de gasto y forecast 2030 (3 escenarios)"
@@ -166,43 +200,12 @@
    "ts": "2026-11-30T22:37:26+01:00",
    "texto": "localización 001 Pangeia: pt-BR para la voz, adaptación al español y packaging por idioma",
    "t": "22:37"
-  },
-  {
-   "ts": "2026-11-30T22:32:39+01:00",
-   "texto": "estado: guion v2.1 aprobado, localización en curso y tablero del iPhone",
-   "t": "22:32"
-  },
-  {
-   "ts": "2026-11-30T22:32:37+01:00",
-   "texto": "tablero: mensajes de commit más largos (el tablero los corta en 2 líneas)",
-   "t": "22:32"
-  },
-  {
-   "ts": "2026-11-30T22:27:50+01:00",
-   "texto": "tablero: datos reales para el tablero del iPhone (YouTube, gasto, cortes, agentes)",
-   "t": "22:27"
-  },
-  {
-   "ts": "2026-11-30T22:27:24+01:00",
-   "texto": "tablero: configuración y estado de agentes y piezas (lo lee el tablero del iPhone)",
-   "t": "22:27"
-  },
-  {
-   "ts": "2026-11-30T22:26:43+01:00",
-   "texto": "pnl: noviembre con ElevenLabs Creator anual y el crédito de Replicate",
-   "t": "22:26"
   }
  ],
  "columnas": [
   {
    "titulo": "Guion",
    "tarjetas": [
-    {
-     "titulo": "Pangea · ep. 1 v2.4",
-     "linea": "pp",
-     "meta": "Reescritura con la crítica del productor",
-     "pct": 60
-    },
     {
      "titulo": "La Gran Mortandad · ep. 2",
      "linea": "pp",
@@ -217,7 +220,14 @@
   },
   {
    "titulo": "Verificación e idioma",
-   "tarjetas": []
+   "tarjetas": [
+    {
+     "titulo": "Pangea · ep. 1 v2.4",
+     "linea": "pp",
+     "meta": "v2.4 reescrita · verificando 48 frases",
+     "pct": 85
+    }
+   ]
   },
   {
    "titulo": "Tu aprobación",
