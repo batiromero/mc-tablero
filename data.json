@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-11-30T23:52+01:00",
+ "actualizado": "2026-11-30T23:54+01:00",
  "canales": [
   {
    "id": "pp",
@@ -21,7 +21,7 @@
      "tipo": "ok"
     }
    ],
-   "nota": "Guion v2.4 en reescritura · lectura mañana",
+   "nota": "Guion v2.4 verificado · espera tu lectura",
    "corte": "piloto 21/1",
    "faltan": "faltan 52 días",
    "regla": "≥ 2.000 vistas y ≥ 25 % de retención a 30 días, por video",
@@ -35,13 +35,13 @@
    "barras": [
     {
      "label": "Shorts St. Helens (suma)",
-     "valor": "1.316 / 2.000",
+     "valor": "1.325 / 2.000",
      "pct": 66,
      "tipo": "warn"
     },
     {
      "label": "Cascadia (largo)",
-     "valor": "50 / 1.000",
+     "valor": "53 / 1.000",
      "pct": 5,
      "tipo": "bad"
     },
@@ -85,7 +85,7 @@
   "riesgo_maximo_usd": 1800,
   "sin_filas_del_mes": false
  },
- "alerta": "Te espera: Formato visual v1",
+ "alerta": "Te espera: Pangea · guion v2.4 (36 min)",
  "agentes": [
   {
    "id": "guionista",
@@ -102,9 +102,8 @@
    "camisa": "#B48CFF",
    "pelo": "#111111",
    "libre": "Sin nada que verificar",
-   "estado": "trabajando",
-   "tarea": "Pangea v2.4: 48 frases nuevas",
-   "hasta": "2026-12-02"
+   "estado": "libre",
+   "tarea": "Sin nada que verificar"
   },
   {
    "id": "localizador",
@@ -166,6 +165,21 @@
  ],
  "log": [
   {
+   "ts": "2026-11-30T23:53:56+01:00",
+   "texto": "tablero: guion v2.4 verificado, espera lectura de Matías",
+   "t": "23:53"
+  },
+  {
+   "ts": "2026-11-30T23:53:24+01:00",
+   "texto": "verificación v2.4: saca una frase condicional del informe",
+   "t": "23:53"
+  },
+  {
+   "ts": "2026-11-30T23:52:57+01:00",
+   "texto": "verificación v2.4 del 001 Pangeia: 48 frases revisadas, 3 correcciones mínimas en pt y es",
+   "t": "23:52"
+  },
+  {
    "ts": "2026-11-30T23:52:21+01:00",
    "texto": "tablero: controller libre (informe entregado)",
    "t": "23:52"
@@ -189,21 +203,6 @@
    "ts": "2026-11-30T23:47:48+01:00",
    "texto": "tablero: cada hora y publica data.json en la página del iPhone (secret TABLERO_PUSH)",
    "t": "23:47"
-  },
-  {
-   "ts": "2026-11-30T23:47:34+01:00",
-   "texto": "guion 001 Pangeia v2.4: informe del showrunner aplicado (10 correcciones + 18 cortes, sin datos nuevos)",
-   "t": "23:47"
-  },
-  {
-   "ts": "2026-11-30T23:44:36+01:00",
-   "texto": "estado: plan del tablero en tiempo real y aprobaciones desde el celular",
-   "t": "23:44"
-  },
-  {
-   "ts": "2026-11-30T23:42:07+01:00",
-   "texto": "tablero: estado de agentes (guionista en v2.4)",
-   "t": "23:42"
   }
  ],
  "columnas": [
@@ -224,18 +223,16 @@
   },
   {
    "titulo": "Verificación e idioma",
-   "tarjetas": [
-    {
-     "titulo": "Pangea · ep. 1 v2.4",
-     "linea": "pp",
-     "meta": "v2.4 reescrita · verificando 48 frases",
-     "pct": 85
-    }
-   ]
+   "tarjetas": []
   },
   {
    "titulo": "Tu aprobación",
    "tarjetas": [
+    {
+     "titulo": "Pangea · guion v2.4 (36 min)",
+     "linea": "pp",
+     "meta": "Verificado · leer + 4 decisiones"
+    },
     {
      "titulo": "Formato visual v1",
      "linea": "pp",
@@ -253,12 +250,12 @@
     {
      "titulo": "The USGS observer was 6 miles from Mount St. Hel",
      "linea": "hd",
-     "meta": "30 vistas"
+     "meta": "37 vistas"
     },
     {
      "titulo": "Scientists warned Mount St. Helens would erupt. ",
      "linea": "hd",
-     "meta": "61 vistas"
+     "meta": "63 vistas"
     },
     {
      "titulo": "Before it erupted, Mount St. Helens grew about 5",
@@ -268,7 +265,7 @@
     {
      "titulo": "Why Cascadia's Magnitude-9 Fault Barely Makes a ",
      "linea": "hd",
-     "meta": "50 vistas"
+     "meta": "53 vistas"
     }
    ]
   }
