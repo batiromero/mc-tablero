@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-01T00:05+01:00",
+ "actualizado": "2026-12-01T00:06+01:00",
  "canales": [
   {
    "id": "pp",
@@ -107,9 +107,9 @@
    "camisa": "#FF8A3D",
    "pelo": "#8A5A2B",
    "libre": "Sin piezas en curso",
-   "estado": "trabajando",
-   "tarea": "Guion visual de Pangea (sin gastar)",
-   "hasta": "2026-12-02"
+   "estado": "esperando",
+   "tarea": "Guion visual listo · espera al productor",
+   "hasta": "2026-12-03"
   },
   {
    "id": "analista",
@@ -146,11 +146,17 @@
    "pelo": "#9AA4B2",
    "libre": "Espera la próxima versión",
    "jefe": true,
-   "estado": "libre",
-   "tarea": "Espera la próxima versión"
+   "estado": "trabajando",
+   "tarea": "Prueba sin sonido del guion visual",
+   "hasta": "2026-12-02"
   }
  ],
  "log": [
+  {
+   "ts": "2026-12-01T00:06:01+01:00",
+   "texto": "tablero: guion visual listo, productor revisando",
+   "t": "00:06"
+  },
   {
    "ts": "2026-12-01T00:05:32+01:00",
    "texto": "decisiones: se cierra The Hazard Desk; foco total en Planeta Profundo",
@@ -184,11 +190,6 @@
   {
    "ts": "2026-11-30T23:53:24+01:00",
    "texto": "verificación v2.4: saca una frase condicional del informe",
-   "t": "30/11"
-  },
-  {
-   "ts": "2026-11-30T23:52:57+01:00",
-   "texto": "verificación v2.4 del 001 Pangeia: 48 frases revisadas, 3 correcciones mínimas en pt y es",
    "t": "30/11"
   }
  ],
@@ -228,8 +229,8 @@
     {
      "titulo": "Pangea · guion visual",
      "linea": "pp",
-     "meta": "Plano por plano + lotes de imágenes (sin gastar)",
-     "pct": 10
+     "meta": "205 planos · USD ~6,8 de IA · revisa el productor",
+     "pct": 40
     }
    ]
   },
