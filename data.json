@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-01T01:03+01:00",
+ "actualizado": "2026-12-01T01:29+01:00",
  "canales": [
   {
    "id": "pp",
@@ -72,7 +72,7 @@
   "riesgo_maximo_usd": 1800,
   "sin_filas_del_mes": false
  },
- "alerta": null,
+ "alerta": "Te espera: Pangea · voz de Leonardo",
  "agentes": [
   {
    "id": "guionista",
@@ -107,8 +107,9 @@
    "camisa": "#FF8A3D",
    "pelo": "#8A5A2B",
    "libre": "Clips listos · sigue la búsqueda de stock",
-   "estado": "libre",
-   "tarea": "Clips listos · sigue la búsqueda de stock"
+   "estado": "trabajando",
+   "tarea": "Motor de video + 3 primeros minutos",
+   "hasta": "2026-12-02"
   },
   {
    "id": "analista",
@@ -152,6 +153,31 @@
  ],
  "log": [
   {
+   "ts": "2026-12-01T01:29:29+01:00",
+   "texto": "tablero: voz espera aprobación, montaje en curso",
+   "t": "01:29"
+  },
+  {
+   "ts": "2026-12-01T01:24:08+01:00",
+   "texto": "stock ep. 1: lote de descargas con nombre y crédito",
+   "t": "01:24"
+  },
+  {
+   "ts": "2026-12-01T01:23:58+01:00",
+   "texto": "Action /media-lote: descarga en lote de material con licencia a la release media",
+   "t": "01:23"
+  },
+  {
+   "ts": "2026-12-01T01:23:09+01:00",
+   "texto": "ep1 stock real: candidatos por pedido con licencia verificada + lista de descargas",
+   "t": "01:23"
+  },
+  {
+   "ts": "2026-12-01T01:06:06+01:00",
+   "texto": "voz: prueba de pronunciación del ep. 1 (con y sin alias, ~1.000 caracteres cada una)",
+   "t": "01:06"
+  },
+  {
    "ts": "2026-12-01T01:02:50+01:00",
    "texto": "biblioteca: lote 3 de clips revisado (pájaro anacrónico, Kling solo en acción física)",
    "t": "01:02"
@@ -165,31 +191,6 @@
    "ts": "2026-12-01T00:51:20+01:00",
    "texto": "tablero: generando clips del episodio",
    "t": "00:51"
-  },
-  {
-   "ts": "2026-12-01T00:51:11+01:00",
-   "texto": "lote 3 de clips listo (17 clips, USD 2,59); r3 revisada; lección sobre image_prompt",
-   "t": "00:51"
-  },
-  {
-   "ts": "2026-12-01T00:49:24+01:00",
-   "texto": "director-arte: lote 3 de clips del ep. 1 (22 Wan + 3 Kling, USD 3,47) y fijas r3 (8 FLUX, USD 0,32)",
-   "t": "00:49"
-  },
-  {
-   "ts": "2026-12-01T00:46:33+01:00",
-   "texto": "pnl: recarga de Replicate USD 10 (1/12)",
-   "t": "00:46"
-  },
-  {
-   "ts": "2026-12-01T00:40:08+01:00",
-   "texto": "tablero: clips de muestra esperan aprobación",
-   "t": "00:40"
-  },
-  {
-   "ts": "2026-12-01T00:39:59+01:00",
-   "texto": "biblioteca visual: imágenes y clips aprobados/rechazados como referencia (image_prompt) para la fábrica",
-   "t": "00:39"
   }
  ],
  "columnas": [
@@ -209,16 +210,22 @@
   },
   {
    "titulo": "Tu aprobación",
-   "tarjetas": []
+   "tarjetas": [
+    {
+     "titulo": "Pangea · voz de Leonardo",
+     "linea": "pp",
+     "meta": "Escuchá A (tal cual) vs B (fonética)"
+    }
+   ]
   },
   {
    "titulo": "Producción",
    "tarjetas": [
     {
-     "titulo": "Pangea · clips del episodio",
+     "titulo": "Pangea · montaje",
      "linea": "pp",
-     "meta": "15 de 17 aprobados · sigue stock real y montaje",
-     "pct": 85
+     "meta": "IA lista (USD 5,5) · 60 tomas reales bajadas · motor + 3 min",
+     "pct": 20
     }
    ]
   },
