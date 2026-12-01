@@ -212,7 +212,15 @@ function renderProduccion(d) {
     ${c.tarjetas.map((k) => `<div class="k${k.alerta ? ' al' : ''}" style="box-shadow:inset 3px 0 0 ${LINEA[k.linea] || '#4A5468'}"><b>${esc(k.titulo)}</b><span>${esc(k.meta)}</span>
       ${k.pct != null ? `<div class="track" style="height:4px"><i style="width:${Math.max(0, Math.min(100, +k.pct))}%;background:#4CC38A"></i></div>` : ''}</div>`).join('') || '<div class="empty">Vacío</div>'}
     </div>`).join('')}</div>
-    <div class="foot"><span>Próxima publicación: <b>${esc(d.pie.proxima)}</b></span><span>Ritmo: <b>${esc(d.pie.ritmo)}</b></span></div>`;
+    <div class="foot"><span>Próxima publicación: <b>${esc(d.pie.proxima)}</b></span>${tiempos(d)}<span>Ritmo: <b>${esc(d.pie.ritmo)}</b></span></div>`;
+}
+const ETAPA = {'aprobacion-matias': 'tu aprobación', 'revision-productor': 'productor', 'revision-calidad': 'calidad', 'guion-visual': 'guion visual', 'verificacion': 'verificación', 'localizacion': 'localización', 'generacion': 'generación', 'publicacion': 'publicación'};
+function tiempos(d) {
+  // Bloque "Tiempos" (metricas/tiempos.csv vía tablero.json): primero lo que está en curso.
+  const t = (d.tiempos || []).slice().sort((a, b) => (a.estado === 'en curso' ? 0 : 1) - (b.estado === 'en curso' ? 0 : 1))[0];
+  if (!t) return '';
+  const n = (x) => Number(x || 0).toLocaleString('es-AR', {maximumFractionDigits: 1});
+  return `<span>Tiempos ${esc(t.pieza)}: <b>${n(t.dias)} días</b> · más lenta <b>${esc(ETAPA[t.etapa_lenta] || t.etapa_lenta)} (${n(t.horas_etapa_lenta)} h)</b> · tu espera <b>${n(t.espera_matias_h)} h</b></span>`;
 }
 
 function hace(iso) {
