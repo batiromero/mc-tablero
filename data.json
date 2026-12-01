@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-01T17:16+01:00",
+ "actualizado": "2026-12-01T17:18+01:00",
  "canales": [
   {
    "id": "pp",
@@ -72,17 +72,8 @@
   "riesgo_maximo_usd": 1800,
   "sin_filas_del_mes": false
  },
- "alerta": "Para aprobar: 2",
+ "alerta": "Para aprobar: 1",
  "aprobaciones": [
-  {
-   "id": "ep1-v3-globo",
-   "tipo": "gasto",
-   "titulo": "Pangea v3: imágenes para bajar el globo al 15 %",
-   "detalle": "~10 fijas con 2 opciones c/u, paralaje por código",
-   "rama": "muestra-cascadia",
-   "creado": "2026-12-01",
-   "monto_usd": 0.8
-  },
   {
    "id": "ep1-v3-lys",
    "tipo": "gasto",
@@ -173,6 +164,11 @@
  ],
  "log": [
   {
+   "ts": "2026-12-01T17:18:01+01:00",
+   "texto": "aprobación desde el tablero (issue #73)",
+   "t": "17:18"
+  },
+  {
    "ts": "2026-12-01T17:16:16+01:00",
    "texto": "aprobaciones: dos pedidos de gasto del v3 (USD 0,80 y 0,30) en el tablero",
    "t": "17:16"
@@ -205,11 +201,6 @@
   {
    "ts": "2026-12-01T17:10:34+01:00",
    "texto": "tablero: item de prueba del flujo de aprobación (se borra después)",
-   "t": "17:10"
-  },
-  {
-   "ts": "2026-12-01T17:10:28+01:00",
-   "texto": "tablero: lista aprobaciones (pendientes de Matías) con instrucciones para los agentes",
    "t": "17:10"
   }
  ],
