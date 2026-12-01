@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-01T01:29+01:00",
+ "actualizado": "2026-12-01T02:16+01:00",
  "canales": [
   {
    "id": "pp",
@@ -72,7 +72,7 @@
   "riesgo_maximo_usd": 1800,
   "sin_filas_del_mes": false
  },
- "alerta": "Te espera: Pangea · voz de Leonardo",
+ "alerta": "Te espera: Pangea · montaje",
  "agentes": [
   {
    "id": "guionista",
@@ -107,9 +107,9 @@
    "camisa": "#FF8A3D",
    "pelo": "#8A5A2B",
    "libre": "Clips listos · sigue la búsqueda de stock",
-   "estado": "trabajando",
-   "tarea": "Motor de video + 3 primeros minutos",
-   "hasta": "2026-12-02"
+   "estado": "esperando",
+   "tarea": "Primeros 3 min: espera tu ok",
+   "hasta": "2026-12-03"
   },
   {
    "id": "analista",
@@ -153,6 +153,26 @@
  ],
  "log": [
   {
+   "ts": "2026-12-01T02:16:04+01:00",
+   "texto": "tablero: primeros 3 minutos esperan aprobación",
+   "t": "02:16"
+  },
+  {
+   "ts": "2026-12-01T02:14:54+01:00",
+   "texto": "pp: motor de video de Planeta Profundo en Remotion (piezas, PPDocumental, pp_planos.py con voz) + retro",
+   "t": "02:14"
+  },
+  {
+   "ts": "2026-12-01T01:33:53+01:00",
+   "texto": "voz ep. 1: escenas pt con alias (versión B) y script pp_escenas.py",
+   "t": "01:33"
+  },
+  {
+   "ts": "2026-12-01T01:31:43+01:00",
+   "texto": "licencias: sin CC BY-SA ni material con permiso; solo libres aprobadas",
+   "t": "01:31"
+  },
+  {
    "ts": "2026-12-01T01:29:29+01:00",
    "texto": "tablero: voz espera aprobación, montaje en curso",
    "t": "01:29"
@@ -171,26 +191,6 @@
    "ts": "2026-12-01T01:23:09+01:00",
    "texto": "ep1 stock real: candidatos por pedido con licencia verificada + lista de descargas",
    "t": "01:23"
-  },
-  {
-   "ts": "2026-12-01T01:06:06+01:00",
-   "texto": "voz: prueba de pronunciación del ep. 1 (con y sin alias, ~1.000 caracteres cada una)",
-   "t": "01:06"
-  },
-  {
-   "ts": "2026-12-01T01:02:50+01:00",
-   "texto": "biblioteca: lote 3 de clips revisado (pájaro anacrónico, Kling solo en acción física)",
-   "t": "01:02"
-  },
-  {
-   "ts": "2026-12-01T01:01:43+01:00",
-   "texto": "director-arte v3: IA solo donde no hay material gratis de calidad; puede objetar con propuesta y costo",
-   "t": "01:01"
-  },
-  {
-   "ts": "2026-12-01T00:51:20+01:00",
-   "texto": "tablero: generando clips del episodio",
-   "t": "00:51"
   }
  ],
  "columnas": [
@@ -212,22 +212,15 @@
    "titulo": "Tu aprobación",
    "tarjetas": [
     {
-     "titulo": "Pangea · voz de Leonardo",
+     "titulo": "Pangea · montaje",
      "linea": "pp",
-     "meta": "Escuchá A (tal cual) vs B (fonética)"
+     "meta": "Primeros 3 min con voz · mirá el adelanto"
     }
    ]
   },
   {
    "titulo": "Producción",
-   "tarjetas": [
-    {
-     "titulo": "Pangea · montaje",
-     "linea": "pp",
-     "meta": "IA lista (USD 5,5) · 60 tomas reales bajadas · motor + 3 min",
-     "pct": 20
-    }
-   ]
+   "tarjetas": []
   },
   {
    "titulo": "Publicado",
