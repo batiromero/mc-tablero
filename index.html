@@ -95,6 +95,20 @@ nav button:focus-visible{outline:2px solid var(--amber)}
 .wait{flex:1;display:grid;place-items:center;text-align:center;color:var(--mut);font-size:13px}
 .wait b{display:block;font:15px Silkscreen,monospace;color:var(--amber);margin-bottom:8px;font-weight:400}
 .warnline{font-size:10px;color:#5A6478}
+/* candado: fuera del escenario escalado, con letra de 16px para que el iPhone no haga zoom */
+#lock{position:fixed;inset:0;z-index:10;display:none;overflow:auto;place-items:center;background:var(--bg);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#lock.on{display:grid}
+#lock form{width:min(340px,92vw);display:flex;flex-direction:column;gap:12px;font-size:16px;color:var(--soft)}
+#lock b{font:16px Silkscreen,monospace;color:var(--amber);font-weight:400}
+#lock input{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
+#lock input:focus{outline:2px solid var(--amber);outline-offset:1px}
+#lock button{font:600 16px Inter,system-ui,sans-serif;color:#E6FFF2;background:#1F6B45;border:0;border-radius:10px;padding:12px}
+#lock button:disabled{opacity:.6}
+#lock .err{color:#FFB3A8;font-size:14px;min-height:18px}
+#lock small{font-size:13px;color:var(--mut)}
+#olvidar{all:unset;cursor:pointer;font-size:11px;color:var(--mut);padding:6px 4px;display:none}
+#olvidar.on{display:inline}
+#olvidar:focus-visible{outline:2px solid var(--amber)}
 /* para aprobar: arriba de todo, fuera de la rotación de vistas */
 #aprob{display:none;align-items:stretch;gap:8px;flex:none}
 #aprob.on{display:flex}
@@ -121,12 +135,23 @@ nav button:focus-visible{outline:2px solid var(--amber)}
       <button data-v="oficina">Oficina</button>
       <button data-v="produccion">Producción</button>
     </nav>
+    <button id="olvidar" type="button">Olvidar frase</button>
   </div>
   <section id="aprob" aria-label="Para aprobar"></section>
   <section class="view" id="v-resumen"></section>
   <section class="view" id="v-oficina"></section>
   <section class="view" id="v-produccion"></section>
   <div class="wait" id="wait"><div><b>ESPERANDO DATOS</b>El tablero se llena cuando llega la primera actualización.<br><span class="warnline" id="waitwhy"></span></div></div>
+</div>
+<div id="lock" role="dialog" aria-modal="true" aria-labelledby="lock-t">
+  <form id="lock-f" autocomplete="on">
+    <b id="lock-t">TABLERO CERRADO</b>
+    <label for="frase">Escribí la frase del tablero</label>
+    <input id="frase" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required>
+    <button id="lock-b" type="submit">Abrir</button>
+    <span class="err" id="lock-e" role="alert"></span>
+    <small>Se pide una sola vez: este teléfono guarda la clave derivada, no la frase.</small>
+  </form>
 </div>
 <script>
 {
@@ -332,13 +357,86 @@ const TICK = setInterval(() => {
 const CLOCK = setInterval(header, 30000);
 show(view);
 
+// data.json viene cifrado: {"v":1,"kdf":"pbkdf2-sha256","iter":N,"salt","iv","ct"} (AES-256-GCM).
+// La frase se pide una vez; en localStorage queda la CLAVE DERIVADA (atada a esa sal), nunca la frase.
+const LS_CLAVE = 'tablero-clave';
+const unb64 = (s) => Uint8Array.from(atob(String(s)), (c) => c.charCodeAt(0));
+const b64 = (u8) => btoa(String.fromCharCode(...new Uint8Array(u8)));
+let sobre = null;
+function claveGuardada(sb) {
+  try { const o = JSON.parse(localStorage.getItem(LS_CLAVE) || 'null');
+    return o && o.salt === sb.salt && o.iter === sb.iter && typeof o.k === 'string' ? o.k : null; } catch (e) { return null; }
+}
+function olvidarClave() { try { localStorage.removeItem(LS_CLAVE); } catch (e) {} $('#olvidar').classList.remove('on'); }
+async function abrir(sb, key) {
+  const pt = await crypto.subtle.decrypt({name: 'AES-GCM', iv: unb64(sb.iv)}, key, unb64(sb.ct));
+  const v = JSON.parse(new TextDecoder().decode(pt));
+  if (!v || !Array.isArray(v.canales)) throw new Error('formato');
+  return v;
+}
+async function claveDeFrase(frase, sb) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(frase), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name: 'PBKDF2', hash: 'SHA-256', salt: unb64(sb.salt), iterations: sb.iter},
+    base, {name: 'AES-GCM', length: 256}, true, ['decrypt']);
+}
+function pedirFrase(msg) {
+  const L = $('#lock'), yaAbierto = L.classList.contains('on');
+  L.classList.add('on');
+  $('#lock-e').textContent = msg || '';
+  if (!yaAbierto) { $('#frase').value = ''; setTimeout(() => $('#frase').focus(), 50); }
+}
+$('#lock-f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const frase = $('#frase').value.trim(), sb = sobre;
+  if (!frase || !sb) return;
+  const btn = $('#lock-b'); btn.disabled = true; btn.textContent = 'Abriendo…'; $('#lock-e').textContent = '';
+  try {
+    const key = await claveDeFrase(frase, sb);
+    const v = await abrir(sb, key);
+    try { localStorage.setItem(LS_CLAVE, JSON.stringify({salt: sb.salt, iter: sb.iter, k: b64(await crypto.subtle.exportKey('raw', key))})); } catch (err) {}
+    $('#frase').value = ''; $('#lock').classList.remove('on'); $('#frase').blur();
+    $('#olvidar').classList.add('on');
+    data = v; render();
+  } catch (err) { $('#frase').select(); pedirFrase('Frase incorrecta. Probá de nuevo.'); }
+  finally { btn.disabled = false; btn.textContent = 'Abrir'; }
+});
+$('#olvidar').addEventListener('click', () => {
+  if (!confirm('¿Olvidar la frase en este teléfono? La vas a tener que escribir de nuevo.')) return;
+  olvidarClave(); data = null;
+  VIEWS.forEach((x) => $('#v-' + x).classList.remove('on')); $('#aprob').classList.remove('on'); $('#aprob').innerHTML = '';
+  $('#stage').classList.remove('con-ap'); fit(); $('#wait').style.display = '';
+  if (sobre) pedirFrase();
+});
+function sinDatos(msg) {
+  data = null; $('#wait').style.display = ''; $('#waitwhy').textContent = msg;
+  VIEWS.forEach((x) => $('#v-' + x).classList.remove('on')); $('#aprob').classList.remove('on');
+}
 async function cargar() {
+  let v;
   try {
     const r = await fetch('data.json?t=' + Date.now(), {cache: 'no-store'});
     if (!r.ok) throw new Error(r.status);
-    const v = await r.json();
-    if (v && Array.isArray(v.canales)) { data = v; render(); }
-  } catch (e) { if (!data) $('#waitwhy').textContent = 'No se pudieron leer los datos. Reintento en un minuto.'; }
+    v = await r.json();
+  } catch (e) { if (!data) $('#waitwhy').textContent = 'No se pudieron leer los datos. Reintento en un minuto.'; return; }
+  if (v && v.ct) {
+    if (!window.crypto || !crypto.subtle) { sinDatos('Este navegador no puede descifrar los datos.'); return; }
+    if (v.v !== 1 || v.kdf !== 'pbkdf2-sha256' || !(v.iter >= 100000 && v.iter <= 5000000)) { sinDatos('Los datos llegaron con un formato inesperado.'); return; }
+    sobre = v;
+    if ($('#lock').classList.contains('on')) return; // esperando la frase: no tocar lo que se está escribiendo
+    const k = claveGuardada(v);
+    if (!k) {
+      let habia = false; try { habia = !!localStorage.getItem(LS_CLAVE); } catch (e) {}
+      if (habia) olvidarClave();
+      pedirFrase(habia ? 'La frase cambió: escribila de nuevo.' : ''); return;
+    }
+    try {
+      const key = await crypto.subtle.importKey('raw', unb64(k), 'AES-GCM', false, ['decrypt']);
+      data = await abrir(v, key); $('#olvidar').classList.add('on'); render();
+    } catch (e) { olvidarClave(); pedirFrase('La frase cambió: escribila de nuevo.'); }
+  } else if (v && v.v === 0) {
+    sobre = null; $('#lock').classList.remove('on');
+    sinDatos(v.aviso ? `Sin datos: ${v.aviso}.` : 'Sin datos publicados.');
+  } else if (v && Array.isArray(v.canales)) { data = v; render(); } // formato viejo sin cifrar
 }
 cargar();
 const POLL = setInterval(cargar, 60000);
