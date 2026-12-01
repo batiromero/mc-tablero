@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-01T12:51+01:00",
+ "actualizado": "2026-12-01T17:11+01:00",
  "canales": [
   {
    "id": "pp",
@@ -73,6 +73,7 @@
   "sin_filas_del_mes": false
  },
  "alerta": "Te espera: Pangea · montaje",
+ "aprobaciones": [],
  "agentes": [
   {
    "id": "guionista",
@@ -153,44 +154,44 @@
  ],
  "log": [
   {
-   "ts": "2026-12-01T10:40:55+01:00",
-   "texto": "PP globo v2: costura Ceará–Gana tapada, rótulos pt/es, regiones de zoom, nubes y gradación T1",
-   "t": "10:40"
+   "ts": "2026-12-01T17:10:53+01:00",
+   "texto": "aprobación desde el tablero (issue #71)",
+   "t": "17:10"
   },
   {
-   "ts": "2026-12-01T09:15:45+01:00",
-   "texto": "director-arte: guion visual v2 de los primeros 3 min del ep. 1 con la biblia del nicho",
-   "t": "09:15"
+   "ts": "2026-12-01T17:10:34+01:00",
+   "texto": "tablero: item de prueba del flujo de aprobación (se borra después)",
+   "t": "17:10"
   },
   {
-   "ts": "2026-12-01T09:01:21+01:00",
-   "texto": "regla: todo gasto pasa por Matías (controller y director-arte)",
-   "t": "09:01"
+   "ts": "2026-12-01T17:10:28+01:00",
+   "texto": "tablero: lista aprobaciones (pendientes de Matías) con instrucciones para los agentes",
+   "t": "17:10"
   },
   {
-   "ts": "2026-12-01T03:30:33+01:00",
-   "texto": "PP: globo 3D propio (PPGlobo) con texturas PALEOMAP procedurales",
-   "t": "03:30"
+   "ts": "2026-12-01T17:10:24+01:00",
+   "texto": "Action /aprobar: Matías aprueba gastos y piezas desde el tablero del iPhone",
+   "t": "17:10"
   },
   {
-   "ts": "2026-12-01T03:06:55+01:00",
-   "texto": "director-arte v4: biblia visual del nicho manda sobre lo demás",
-   "t": "03:06"
+   "ts": "2026-12-01T17:07:05+01:00",
+   "texto": "PP ep. 1: montaje del preview v2 de 3 min (globo como plano, líneas PALEOMAP, encaje de Sudamérica) + revisión",
+   "t": "17:07"
   },
   {
-   "ts": "2026-12-01T03:02:46+01:00",
-   "texto": "competencia: recorrida completa de las referencias, biblia visual y prueba de modelos para fauna",
-   "t": "03:02"
+   "ts": "2026-12-01T16:56:49+01:00",
+   "texto": "tablero: bloque \"Tiempos\" por pieza desde metricas/tiempos.csv",
+   "t": "16:56"
   },
   {
-   "ts": "2026-12-01T02:59:56+01:00",
-   "texto": "prueba de modelos de imagen para fauna (8 imágenes, ~USD 0,32)",
-   "t": "02:59"
+   "ts": "2026-12-01T16:56:40+01:00",
+   "texto": "reglas: resuelve contradicciones del registro de errores (cartelas, negaciones, image_prompt)",
+   "t": "16:56"
   },
   {
-   "ts": "2026-12-01T02:51:45+01:00",
-   "texto": "competencia: análisis de las 3 referencias de Matías (números, recursos, comentarios)",
-   "t": "02:51"
+   "ts": "2026-12-01T16:54:45+01:00",
+   "texto": "ITIL liviano para Planeta Profundo: registro de errores conocidos y tiempos por etapa",
+   "t": "16:54"
   }
  ],
  "columnas": [
@@ -220,11 +221,28 @@
   },
   {
    "titulo": "Producción",
-   "tarjetas": []
+   "tarjetas": [
+    {
+     "titulo": "Prueba del flujo de aprobación",
+     "linea": "pp",
+     "meta": "Item de prueba (Claude): se borra al terminar"
+    }
+   ]
   },
   {
    "titulo": "Publicado",
    "tarjetas": []
+  }
+ ],
+ "tiempos": [
+  {
+   "pieza": "pp-001-pangea",
+   "estado": "en curso",
+   "dias": 0.8,
+   "etapa_lenta": "aprobacion-matias",
+   "horas_etapa_lenta": 7.1,
+   "espera_matias_h": 7.3,
+   "etapas": 8
   }
  ],
  "pie": {
