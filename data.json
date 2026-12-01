@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-01T00:51+01:00",
+ "actualizado": "2026-12-01T01:03+01:00",
  "canales": [
   {
    "id": "pp",
@@ -106,10 +106,9 @@
    "nombre": "Dir. de arte",
    "camisa": "#FF8A3D",
    "pelo": "#8A5A2B",
-   "libre": "Sin piezas en curso",
-   "estado": "trabajando",
-   "tarea": "Generando 17 clips (USD 2,59)",
-   "hasta": "2026-12-02"
+   "libre": "Clips listos · sigue la búsqueda de stock",
+   "estado": "libre",
+   "tarea": "Clips listos · sigue la búsqueda de stock"
   },
   {
    "id": "analista",
@@ -153,6 +152,16 @@
  ],
  "log": [
   {
+   "ts": "2026-12-01T01:02:50+01:00",
+   "texto": "biblioteca: lote 3 de clips revisado (pájaro anacrónico, Kling solo en acción física)",
+   "t": "01:02"
+  },
+  {
+   "ts": "2026-12-01T01:01:43+01:00",
+   "texto": "director-arte v3: IA solo donde no hay material gratis de calidad; puede objetar con propuesta y costo",
+   "t": "01:01"
+  },
+  {
    "ts": "2026-12-01T00:51:20+01:00",
    "texto": "tablero: generando clips del episodio",
    "t": "00:51"
@@ -181,16 +190,6 @@
    "ts": "2026-12-01T00:39:59+01:00",
    "texto": "biblioteca visual: imágenes y clips aprobados/rechazados como referencia (image_prompt) para la fábrica",
    "t": "00:39"
-  },
-  {
-   "ts": "2026-12-01T00:30:35+01:00",
-   "texto": "investigador: dónde rinde la fábrica 2027-2030 (microdramas, video corto, avatares, derivados)",
-   "t": "00:30"
-  },
-  {
-   "ts": "2026-12-01T00:30:05+01:00",
-   "texto": "tablero: generando clips de muestra",
-   "t": "00:30"
   }
  ],
  "columnas": [
@@ -218,8 +217,8 @@
     {
      "titulo": "Pangea · clips del episodio",
      "linea": "pp",
-     "meta": "Generando 17 clips · 3 Kling en momentos clave",
-     "pct": 75
+     "meta": "15 de 17 aprobados · sigue stock real y montaje",
+     "pct": 85
     }
    ]
   },
