@@ -72,18 +72,8 @@
   "riesgo_maximo_usd": 1800,
   "sin_filas_del_mes": false
  },
- "alerta": "Para aprobar: 1",
- "aprobaciones": [
-  {
-   "id": "ep1-v3-lys",
-   "tipo": "gasto",
-   "titulo": "Pangea v3: corregir Listrossauro con edición",
-   "detalle": "4–6 ediciones con ficha técnica; si no sale, se saca del tramo",
-   "rama": "muestra-cascadia",
-   "creado": "2026-12-01",
-   "monto_usd": 0.3
-  }
- ],
+ "alerta": "Te espera: Pangea · montaje",
+ "aprobaciones": [],
  "agentes": [
   {
    "id": "guionista",
@@ -164,6 +154,11 @@
  ],
  "log": [
   {
+   "ts": "2026-12-01T17:18:17+01:00",
+   "texto": "aprobación desde el tablero (issue #74)",
+   "t": "17:18"
+  },
+  {
    "ts": "2026-12-01T17:18:01+01:00",
    "texto": "aprobación desde el tablero (issue #73)",
    "t": "17:18"
@@ -196,11 +191,6 @@
   {
    "ts": "2026-12-01T17:10:53+01:00",
    "texto": "aprobación desde el tablero (issue #71)",
-   "t": "17:10"
-  },
-  {
-   "ts": "2026-12-01T17:10:34+01:00",
-   "texto": "tablero: item de prueba del flujo de aprobación (se borra después)",
    "t": "17:10"
   }
  ],
