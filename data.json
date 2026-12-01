@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-01T02:16+01:00",
+ "actualizado": "2026-12-01T12:51+01:00",
  "canales": [
   {
    "id": "pp",
@@ -43,7 +43,7 @@
    "nota": "Cerrado el 1/12: sin producción nueva; los videos quedan publicados",
    "corte": "sin corte activo",
    "faltan": "",
-   "vistas_canal": 1300
+   "vistas_canal": 1387
   },
   {
    "id": "bs",
@@ -153,44 +153,44 @@
  ],
  "log": [
   {
-   "ts": "2026-12-01T02:16:04+01:00",
-   "texto": "tablero: primeros 3 minutos esperan aprobación",
-   "t": "02:16"
+   "ts": "2026-12-01T10:40:55+01:00",
+   "texto": "PP globo v2: costura Ceará–Gana tapada, rótulos pt/es, regiones de zoom, nubes y gradación T1",
+   "t": "10:40"
   },
   {
-   "ts": "2026-12-01T02:14:54+01:00",
-   "texto": "pp: motor de video de Planeta Profundo en Remotion (piezas, PPDocumental, pp_planos.py con voz) + retro",
-   "t": "02:14"
+   "ts": "2026-12-01T09:15:45+01:00",
+   "texto": "director-arte: guion visual v2 de los primeros 3 min del ep. 1 con la biblia del nicho",
+   "t": "09:15"
   },
   {
-   "ts": "2026-12-01T01:33:53+01:00",
-   "texto": "voz ep. 1: escenas pt con alias (versión B) y script pp_escenas.py",
-   "t": "01:33"
+   "ts": "2026-12-01T09:01:21+01:00",
+   "texto": "regla: todo gasto pasa por Matías (controller y director-arte)",
+   "t": "09:01"
   },
   {
-   "ts": "2026-12-01T01:31:43+01:00",
-   "texto": "licencias: sin CC BY-SA ni material con permiso; solo libres aprobadas",
-   "t": "01:31"
+   "ts": "2026-12-01T03:30:33+01:00",
+   "texto": "PP: globo 3D propio (PPGlobo) con texturas PALEOMAP procedurales",
+   "t": "03:30"
   },
   {
-   "ts": "2026-12-01T01:29:29+01:00",
-   "texto": "tablero: voz espera aprobación, montaje en curso",
-   "t": "01:29"
+   "ts": "2026-12-01T03:06:55+01:00",
+   "texto": "director-arte v4: biblia visual del nicho manda sobre lo demás",
+   "t": "03:06"
   },
   {
-   "ts": "2026-12-01T01:24:08+01:00",
-   "texto": "stock ep. 1: lote de descargas con nombre y crédito",
-   "t": "01:24"
+   "ts": "2026-12-01T03:02:46+01:00",
+   "texto": "competencia: recorrida completa de las referencias, biblia visual y prueba de modelos para fauna",
+   "t": "03:02"
   },
   {
-   "ts": "2026-12-01T01:23:58+01:00",
-   "texto": "Action /media-lote: descarga en lote de material con licencia a la release media",
-   "t": "01:23"
+   "ts": "2026-12-01T02:59:56+01:00",
+   "texto": "prueba de modelos de imagen para fauna (8 imágenes, ~USD 0,32)",
+   "t": "02:59"
   },
   {
-   "ts": "2026-12-01T01:23:09+01:00",
-   "texto": "ep1 stock real: candidatos por pedido con licencia verificada + lista de descargas",
-   "t": "01:23"
+   "ts": "2026-12-01T02:51:45+01:00",
+   "texto": "competencia: análisis de las 3 referencias de Matías (números, recursos, comentarios)",
+   "t": "02:51"
   }
  ],
  "columnas": [
