@@ -95,6 +95,21 @@ nav button:focus-visible{outline:2px solid var(--amber)}
 .wait{flex:1;display:grid;place-items:center;text-align:center;color:var(--mut);font-size:13px}
 .wait b{display:block;font:15px Silkscreen,monospace;color:var(--amber);margin-bottom:8px;font-weight:400}
 .warnline{font-size:10px;color:#5A6478}
+/* para aprobar: arriba de todo, fuera de la rotación de vistas */
+#aprob{display:none;align-items:stretch;gap:8px;flex:none}
+#aprob.on{display:flex}
+#stage.con-ap{height:478px}
+#aprob h2{margin:0;font:10px Silkscreen,monospace;color:var(--amber);font-weight:400;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;flex:none}
+.ap{flex:1;background:#1D1A10;border:1px solid #6B5320;border-radius:12px;padding:6px 8px 6px 12px;display:flex;align-items:center;gap:10px}
+.ap .tx{flex:1;display:flex;flex-direction:column;gap:2px}
+.ap b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap span{font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap .m{font:700 14px 'Space Grotesk',sans-serif;color:var(--amber);white-space:nowrap}
+.ap a{text-decoration:none;font-weight:700;font-size:12px;border-radius:9px;padding:9px 11px;white-space:nowrap}
+.ap a.si{background:#1F6B45;color:#E6FFF2}.ap a.no{background:#2A1F22;color:#FFB3A8;border:1px solid #5A2E2A}
+.ap a.ver{color:#9CCBFF;padding:0;font-weight:600;font-size:10.5px}
+.ap a:focus-visible{outline:2px solid var(--amber)}
+.ap-mas{align-self:center;font-size:11px;color:var(--mut);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -107,6 +122,7 @@ nav button:focus-visible{outline:2px solid var(--amber)}
       <button data-v="produccion">Producción</button>
     </nav>
   </div>
+  <section id="aprob" aria-label="Para aprobar"></section>
   <section class="view" id="v-resumen"></section>
   <section class="view" id="v-oficina"></section>
   <section class="view" id="v-produccion"></section>
@@ -137,7 +153,8 @@ function fit() {
   const h = Math.min(innerHeight, vv ? vv.height : innerHeight, screen.height || innerHeight);
   const cs = getComputedStyle(document.body);
   const pw = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), ph = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-  const s = Math.min((innerWidth - pw) / 896, (h - ph) / 414);
+  const sh = $('#stage').classList.contains('con-ap') ? 478 : 414;
+  const s = Math.min((innerWidth - pw) / 896, (h - ph) / sh);
   $('#stage').style.transform = `scale(${s})`;
 }
 const RO = new ResizeObserver(fit); RO.observe(document.documentElement); addEventListener('orientationchange', fit); fit();
@@ -223,6 +240,34 @@ function tiempos(d) {
   return `<span>Tiempos ${esc(t.pieza)}: <b>${n(t.dias)} días</b> · más lenta <b>${esc(ETAPA[t.etapa_lenta] || t.etapa_lenta)} (${n(t.horas_etapa_lenta)} h)</b> · tu espera <b>${n(t.espera_matias_h)} h</b></span>`;
 }
 
+// Para aprobar: cada botón abre el formulario de GitHub con un issue prellenado (/aprobar o /rechazar).
+// La autenticación es la sesión de GitHub de Matías; la página no tiene tokens. Lo procesa
+// .github/workflows/aprobar.yml de bio-shorts (solo si el autor es el dueño del repo).
+const REPO_AP = 'https://github.com/batiromero/bio-shorts/issues/new';
+const ID_OK = /^[a-z0-9][a-z0-9-]{0,63}$/;
+function linkAp(a, accion) {
+  const monto = a.tipo === 'gasto' ? ' ' + Number(a.monto_usd).toFixed(2) : '';
+  const cmd = accion === 'aprobar' ? `/aprobar ${a.id}${monto}` : `/rechazar ${a.id}`;
+  const verbo = accion === 'aprobar' ? 'Aprobar' : 'Rechazar';
+  const body = `${cmd}\n\n${verbo} desde el tablero: ${a.titulo || a.id}${a.tipo === 'gasto' ? ` (USD ${Number(a.monto_usd).toFixed(2)})` : ''}.\nConfirmá creando el issue (botón Create / Submit).${accion === 'rechazar' ? ' Si querés, agregá el motivo al final de la primera línea.' : ''}`;
+  return `${REPO_AP}?title=${encodeURIComponent(`${verbo}: ${a.titulo || a.id}`)}&body=${encodeURIComponent(body)}`;
+}
+function renderAprob(d) {
+  const L = (d.aprobaciones || []).filter((a) => ID_OK.test(String(a.id || '')) && (a.tipo === 'pieza' || (a.tipo === 'gasto' && isFinite(+a.monto_usd))));
+  const box = $('#aprob');
+  box.classList.toggle('on', L.length > 0);
+  $('#stage').classList.toggle('con-ap', L.length > 0); fit();
+  if (!L.length) { box.innerHTML = ''; return; }
+  const max = 2;
+  box.innerHTML = `<h2>APROBAR</h2>` + L.slice(0, max).map((a) => {
+    const pv = /^https:\/\//.test(String(a.preview || '')) ? `<a class="ver" href="${esc(a.preview)}" target="_blank" rel="noopener noreferrer">Ver</a>` : '';
+    return `<div class="ap"><div class="tx"><b>${esc(a.titulo || a.id)}</b><span>${pv ? pv + ' · ' : ''}${esc(a.tipo === 'gasto' ? 'Gasto' : 'Pieza')}${a.detalle ? ' · ' + esc(a.detalle) : ''}</span></div>
+      ${a.tipo === 'gasto' ? `<span class="m">USD ${esc(Number(a.monto_usd).toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2}))}</span>` : ''}
+      <a class="si" href="${esc(linkAp(a, 'aprobar'))}" target="_blank" rel="noopener noreferrer">Aprobar</a>
+      <a class="no" href="${esc(linkAp(a, 'rechazar'))}" target="_blank" rel="noopener noreferrer">Rechazar</a></div>`;
+  }).join('') + (L.length > max ? `<span class="ap-mas">+${L.length - max} más</span>` : '');
+}
+
 function hace(iso) {
   const m = Math.round((Date.now() - new Date(iso)) / 60000);
   if (!isFinite(m)) return '';
@@ -256,7 +301,7 @@ function show(v, manual) {
 function render() {
   if (!data || !Array.isArray(data.canales)) return;
   $('#wait').style.display = 'none';
-  try { renderResumen(data); officeLine = renderOficina(data); renderProduccion(data); }
+  try { renderAprob(data); renderResumen(data); officeLine = renderOficina(data); renderProduccion(data); }
   catch (e) { $('#wait').style.display = ''; $('#waitwhy').textContent = 'Los datos llegaron con un formato inesperado.'; }
   show(view);
 }
