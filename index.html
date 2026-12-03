@@ -422,7 +422,7 @@ function renderResumen(d) {
   const g = d.gasto;
   $('#v-resumen').innerHTML = `<div class="gact" style="grid-template-columns:repeat(${Math.max(1, activos.length)},minmax(0,1fr))">${cards || '<div class="card"><div class="sub">No hay canales activos.</div></div>'}</div>
     <div class="g2"><div class="stat"><span class="sub" style="font-size:11px">Gasto de ${esc(g.mes_nombre)}</span><span class="v">${esc(usd(g.mes_usd))} <small>/ ${esc(g.tope_mes_usd)}</small></span></div>
-    <div class="stat"><span class="sub" style="font-size:11px">Invertido en total</span><span class="v">${esc(usd(g.acumulado_usd))} <small>riesgo máx. ${esc(Number(g.riesgo_maximo_usd).toLocaleString('es-AR'))}</small></span></div></div>${pie}`;
+    <div class="stat"><span class="sub" style="font-size:11px">Invertido en total</span><span class="v">${esc(usd(g.acumulado_usd))} <small>tope total USD ${esc(Number(g.riesgo_maximo_usd).toLocaleString('es-AR'))}</small></span></div></div>${pie}`;
 }
 
 const estadoAg = (a) => (a.reposo ? 'reposo' : (a.estado in ST ? a.estado : 'libre'));
