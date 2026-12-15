@@ -504,10 +504,9 @@ function tiempos(d) {
 // La autenticación es la sesión de GitHub de Matías; la página no tiene tokens. Lo procesa
 // .github/workflows/aprobar.yml de bio-shorts (solo si el autor es el dueño del repo).
 // Para que no se apruebe nada por error: la franja solo ABRE la hoja; en la hoja se ve el monto y en qué se va,
-// se confirma deslizando, hay 5 s para deshacer y recién después aparece el link a GitHub (donde falta tocar Create).
+// se confirma deslizando y se abre GitHub directo (donde falta tocar Create; sin Create no cuenta).
 const REPO_AP = 'https://github.com/batiromero/bio-shorts/issues/new';
 const ID_OK = /^[a-z0-9][a-z0-9-]{0,63}$/;
-const DESHACER_S = 5;
 function linkAp(a, accion) {
   const monto = a.tipo === 'gasto' ? ' ' + Number(a.monto_usd).toFixed(2) : '';
   const cmd = accion === 'aprobar' ? `/aprobar ${a.id}${monto}` : `/rechazar ${a.id}`;
@@ -584,7 +583,7 @@ function abrirHoja(id) {
     </div>
     <div class="hb"><button class="hb2 gris" type="button" data-cerrar="1">Cancelar</button>
       <a class="hb2 no" id="rechazar" href="${esc(linkAp(a, 'rechazar'))}" target="_blank" rel="noopener noreferrer">Rechazar…</a></div>
-    <div class="aviso">Después de deslizar tenés ${DESHACER_S} s para deshacer. Recién ahí se abre GitHub, donde falta tocar «Create» para que cuente.</div>`;
+    <div class="aviso">Al deslizar se abre GitHub; ahí tocá «Create» para que cuente. Si no tocás Create, no se aprueba nada.</div>`;
   $('#hoja').classList.add('on');
   armarSlider();
 }
@@ -611,17 +610,12 @@ function armarSlider() {
   });
 }
 function confirmar() {
+  // Pedido de Matías (15/12): sin cuenta regresiva ni botón intermedio. Al terminar de deslizar se abre
+  // GitHub con el issue prellenado; el último paso sigue siendo tocar «Create» (sin token en esta página).
   const a = hojaItem; if (!a) return;
-  let n = DESHACER_S;
-  const caja = $('#paso-ap');
-  const pinta = () => {
-    caja.innerHTML = n > 0
-      ? `<div class="cuenta"><b>${n}</b><span>Aprobación lista. Si no la querías, tocá Deshacer.</span><button class="hb2 gris" type="button" id="deshacer">Deshacer</button></div>`
-      : `<div class="cuenta" style="background:#1A1F28;border-color:#2E3747;color:var(--soft)"><span>Último paso: en GitHub tocá «Create».</span><button class="hb2 gris" type="button" id="deshacer">Deshacer</button></div>
-         <div class="hb" style="margin-top:10px"><a class="hb2 go" id="ir-gh" href="${esc(linkAp(a, 'aprobar'))}" target="_blank" rel="noopener noreferrer">Abrir GitHub para aprobar</a></div>`;
-  };
-  pinta();
-  hojaTimer = setInterval(() => { n--; pinta(); if (n <= 0) { clearInterval(hojaTimer); hojaTimer = null; } }, 1000);
+  marcarEnviado(a.id, 'Aprobado');
+  $('#paso-ap').innerHTML = `<div class="cuenta" style="background:#1A1F28;border-color:#2E3747;color:var(--soft)"><span>Abriendo GitHub: tocá «Create».</span></div>`;
+  location.assign(linkAp(a, 'aprobar'));
 }
 document.addEventListener('click', (e) => {
   const t = e.target.closest ? e.target : null; if (!t) return;
